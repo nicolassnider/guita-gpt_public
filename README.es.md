@@ -2,6 +2,7 @@
 
 🇬🇧 *English version: [README.md](./README.md)*
 
+[![Release](https://img.shields.io/badge/Release-v0.1.0-245c43?style=for-the-badge)](#%EF%B8%8F-avance-actual-y-hoja-de-ruta)
 [![.NET](https://img.shields.io/badge/.NET-10_ASP.NET_Core-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
 [![Astro](https://img.shields.io/badge/Astro-7_Frontend-BC52EE?style=for-the-badge&logo=astro&logoColor=white)](https://astro.build/)
 [![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
@@ -9,33 +10,33 @@
 [![Ollama](https://img.shields.io/badge/Ollama-Local_AI-000000?style=for-the-badge)](https://ollama.com/)
 [![Docker](https://img.shields.io/badge/Docker-Containerized-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com/)
 
-> **Una plataforma financiera con IA local y privacidad como prioridad**, diseñada para personas, parejas y hogares transfronterizos que organizan gastos multi-moneda (`MXN`, `ARS`, `USD`), preservan evidencia de recibos inmutable, computan analítica de backend 100% determinística y consultan sus finanzas en lenguaje natural usando **Ollama** local y **MongoDB Vector Search**.
+> **Una plataforma financiera con IA local y privacidad como prioridad**, pensada para personas, parejas y hogares transfronterizos que necesitan organizar gastos multi-moneda (`MXN`, `ARS`, `USD`), conservar comprobantes inmutables, obtener indicadores financieros 100% determinísticos y hacer preguntas en lenguaje natural usando **Ollama** local y **MongoDB Vector Search**—sin enviar nunca sus datos financieros a la nube.
 >
-> ℹ️ *Este repositorio público sirve como resumen de alto nivel del producto y como caso de estudio de portafolio. El código fuente completo de la aplicación, las especificaciones internas del dominio y los flujos de trabajo privados se mantienen en un repositorio privado.*
+> ℹ️ *Este repositorio público sirve como presentación de alto nivel del producto y caso de estudio de portafolio. El código fuente completo, las especificaciones internas y los flujos privados se mantienen en un repositorio privado.*
 
 ---
 
 ## 🎯 El Desafío
 
-Administrar las finanzas personales y familiares reales a través de fronteras expone claras brechas en las herramientas tradicionales de presupuesto y en los asistentes de IA en la nube:
+Administrar finanzas personales y familiares entre distintos países deja en evidencia las limitaciones de las apps tradicionales de presupuesto y de los asistentes de IA en la nube:
 
-- **Fricción Transfronteriza y Multi-Moneda:** Vivir y trabajar en un país mientras se mantienen gastos compartidos del hogar y propiedades en otro (por ejemplo, gastos diarios en `MXN` junto a una propiedad en `ARS` y seguimiento de referencia en `USD`) rompe rápidamente las hojas de cálculo de una sola moneda y el manejo ingenuo de fechas UTC.
-- **Requisitos de Privacidad Zero-Trust:** Los registros financieros, los recibos y los hábitos de gasto del hogar son profundamente sensibles: enviarlos a LLMs de terceros en la nube o entregar credenciales bancarias en vivo es un intercambio de privacidad inaceptable.
-- **Matemática de IA Poco Confiable:** Permitir que un LLM sume transacciones, convierta monedas o edite automáticamente registros financieros invita a alucinaciones silenciosas. El análisis financiero requiere cómputo determinístico exacto combinado con supervisión humana.
+- **Fricción Transfronteriza y Multi-Moneda:** Vivir y trabajar en un país mientras se comparten gastos del hogar y se mantiene una propiedad en otro (por ejemplo, gastos cotidianos en `MXN`, una casa en `ARS` y referencia en `USD`) desborda rápidamente las hojas de cálculo de una sola moneda y el manejo ingenuo de fechas y husos horarios.
+- **Privacidad sin Concesiones:** Los gastos, comprobantes y hábitos familiares son información altamente sensible: subirlos a servicios de IA en la nube o entregar credenciales bancarias en vivo es un costo de privacidad inaceptable.
+- **La IA Debe Explicar, No Inventar Cuentas:** Dejar que un modelo de lenguaje sume importes, convierta divisas o modifique registros automáticamente abre la puerta a errores silenciosos. La claridad financiera exige cálculos exactos en el servidor acompañados de revisión humana.
 
 ---
 
 ## 💡 La Solución
 
-**GuitaGPT** separa la contabilidad estrictamente determinística del razonamiento de IA local y privado, dentro de espacios de trabajo aislados y con permisos delimitados:
+**GuitaGPT** separa los cálculos financieros exactos del razonamiento asistido por IA local, dentro de espacios de trabajo aislados y protegidos por permisos:
 
 ```mermaid
 flowchart LR
-    A["Entrada Manual, Vistas Previa de CSV\n& Recibos PDF (Bóveda SHA-256)"] --> B["Espacios de Trabajo Aislados\nPersonal · Hogar · Propiedad"]
-    B --> C["Arquitectura Limpia .NET 10\nTotales Determinísticos y Paridad USD"]
+    A["Carga Manual, Vistas Previas CSV\ny Comprobantes PDF (Bóveda Inmutable)"] --> B["Espacios de Trabajo Aislados\nPersonal · Hogar · Propiedad"]
+    B --> C["Plataforma .NET 10\nTotales Exactos y Paridad USD"]
     C --> D[("MongoDB + Vector Search\nContexto por Espacio y Auditoría")]
-    D --> E["LLM Local de Ollama\nQ&A de Solo Lectura con Citas"]
-    C --> F["UI Astro 7 + React 19\nAnalítica, Evidencia e Historial Privado de IA"]
+    D --> E["IA Local con Ollama\nConsultas de Solo Lectura con Citas"]
+    C --> F["App Web Astro 7 + React 19\nEspacios, Gastos e Indicadores"]
     E --> F
 ```
 
@@ -43,34 +44,38 @@ flowchart LR
 
 ## ✨ Capacidades y Aspectos Destacados
 
-- **Aislamiento Estricto de Espacios de Trabajo (`Personal`, `Hogar`, `Propiedad`):** Mantén los gastos personales completamente privados mientras colaboras en presupuestos familiares compartidos o propiedades independientes en distintos países—cada uno con su propia zona horaria configurable (p. ej., `America/Mexico_City`, `America/Argentina/Buenos_Aires`) y roles por espacio `Owner` / `Member`.
-- **Integridad Multi-Moneda (`MXN`, `ARS`, `USD`):** Cada gasto preserva su moneda original, su monto decimal exacto y su fecha de calendario (`DateOnly`) sin deriva UTC. La paridad opcional en `USD` funciona mediante un adaptador de tipos de cambio desacoplado (con soporte para una referencia `ARS` configurable por defecto, como MEP, más respaldo manual) que nunca transmite datos personales y siempre muestra la tasa aplicada, la fuente y la marca de tiempo.
-- **Analítica 100% Determinística, IA Local de Solo Lectura:** Todos los totales, comparaciones de períodos, desgloses por categoría, ratios de cobertura de recibos y conversiones de moneda se computan determinísticamente en el backend `.NET 10`—nunca por el modelo de lenguaje. **Ollama** local solo recibe métricas verificadas del backend y registros filtrados por espacio para explicar, resumir y responder preguntas en lenguaje natural con citas explícitas de origen.
-- **Evidencia e Ingesta con Humano en el Bucle:** Soporta entrada manual, importaciones determinísticas de `CSV` con vistas previas de mapeo de columnas, y recibos `PDF` archivados de forma inmutable por espacio de trabajo con hashes SHA-256. Ningún borrador extraído por IA se finaliza sin revisión humana explícita, y el borrado lógico mantiene los archivos originales intactos hasta una purga explícita por `Admin`.
-- **Auditoría que Preserva la Privacidad y Degradación Elegante:** El contenido de las consultas de IA permanece estrictamente privado para su autor—even las cuentas `Admin` del sistema solo visualizan metadatos de auditoría (usuario, espacio, marca de tiempo, modelo, estado). Los chequeos de salud granulares (`api`, `mongodb`, `vectorSearch`, `ollama`, `exchangeRates`) muestran estados reales de las dependencias sin falsificar resultados, manteniendo las funciones determinísticas operativas incluso cuando Ollama o las APIs de FX están fuera de línea.
+- **Aislamiento Estricto por Espacio (`Personal`, `Hogar`, `Propiedad`):** Mantén tus gastos personales completamente privados mientras compartes el presupuesto del hogar o administras propiedades en otro país—cada espacio con su propia zona horaria (por ejemplo, Ciudad de México o Buenos Aires), archivado lógico y roles `Owner` / `Member` con revocación inmediata de acceso.
+- **Integridad Multi-Moneda (`MXN`, `ARS`, `USD`):** Cada gasto conserva su moneda original, su importe decimal exacto y su fecha calendario real sin corrimientos por zona horaria. La paridad de referencia en `USD` funciona mediante un proveedor desacoplado (con referencia `ARS` configurable por defecto como MEP y respaldo manual) que nunca envía datos personales y siempre transparenta tasa, fuente y fecha.
+- **Cálculos 100% Determinísticos, IA Local de Solo Lectura:** Todos los totales, comparativas mensuales, desgloses por categoría, cobertura de comprobantes y conversiones los calcula el servidor—nunca la IA. **Ollama** local solo recibe métricas verificadas y registros del espacio activo para explicar tendencias y responder preguntas citando las fuentes exactas.
+- **Comprobantes e Importaciones con Supervisión Humana:** Admite carga manual, vistas previas de importación `CSV` y archivo inmutable de comprobantes `PDF` por espacio con verificación de integridad. Ningún borrador sugerido por IA se confirma sin aprobación humana explícita, y el borrado lógico conserva intactos los archivos originales hasta una purga explícita de administración.
+- **Auditoría Privada y Transparencia Operativa:** El contenido de las consultas de IA es estrictamente privado para su autor—incluso las cuentas de administración solo ven metadatos de auditoría (usuario, espacio, fecha, modelo y estado). El estado desglosado del sistema muestra la disponibilidad real de cada componente sin simular resultados, manteniendo operativas las funciones independientes incluso si Ollama o las cotizaciones no están disponibles.
 
 ---
 
-## 🛠️ Stack Tecnológico
+## 🛠️ Tecnología en Resumen
 
-- **Backend:** .NET 10 (ASP.NET Core), C#, Arquitectura Limpia, Patrón de Configuración Fuertemente Tipado (`IOptions<T>`)
+- **Backend:** .NET 10 (ASP.NET Core), C#, Arquitectura Limpia, contratos HTTP y validaciones estandarizadas
 - **Frontend:** Astro 7, React 19, TypeScript, pnpm
-- **Base de Datos y Almacenamiento:** MongoDB (Almacén de Documentos + Búsqueda Vectorial), Almacenamiento Local de Evidencia Inmutable (SHA-256)
-- **Motor de IA Local:** Ollama (Q&A en Lenguaje Natural 100% Local y Privado)
-- **Prácticas de Ingeniería:** SOLID, Puertos y Adaptadores, Pruebas Automatizadas Desacopladas, GitFlow
+- **Datos y Evidencia:** MongoDB (Documentos + Búsqueda Vectorial), bóveda local de comprobantes inmutables
+- **IA Local:** Ollama (consultas en lenguaje natural 100% locales y privadas)
+- **Disciplina de Entrega:** Pruebas automatizadas desacopladas, prototipado interactivo de contratos y flujo GitFlow
 
 ---
 
-## 🗺️ Madurez Arquitectónica y Hoja de Ruta
+## 🗺️ Avance Actual y Hoja de Ruta
 
-GuitaGPT se construye de forma iterativa bajo disciplina estricta de **Arquitectura Limpia** y **GitFlow**:
+GuitaGPT avanza en entregas incrementales y verificables bajo **GitFlow**:
 
-- **Hito 0 — Fundación Arquitectónica y Reglas de Negocio *(Completado)*:** Reglas de dominio finalizadas, límites de seguridad multi-espacio, fundación de API en `.NET 10` (`/api/v1/health`), interfaz navegable con Astro 7 + React 19, y testeabilidad desacoplada sin requerir Docker/Ollama locales durante el desarrollo central.
-- **Plan de Entrega Iterativa v1.0:**
-  1. **Identidad, Espacios de Trabajo y Permisos:** Autenticación local, RBAC de sistema/espacio, y aislamiento estricto entre espacios.
-  2. **Libro Mayor Multi-Moneda y Evidencia Inmutable:** CRUD de gastos auditado, advertencias de duplicados no bloqueantes, y preservación local de archivos con SHA-256.
-  3. **Ingesta Asistida de Documentos:** Vista previa/mapeo determinístico de `CSV` y extracción de borradores `PDF` revisada por humanos.
-  4. **Paridad FX, KPIs Determinísticos y RAG Local:** Paridad `USD` desacoplada, analítica de períodos en backend, MongoDB Vector Search con alcance por espacio, y Q&A privado con Ollama con citas.
+- **Hito 0 — Alcance de Producto y Base Técnica *(Completado)*:** Reglas de negocio transfronterizas aprobadas, límites de privacidad multi-espacio, controles automáticos de calidad y base inicial web + API.
+- **Release `v0.1.0` — Iteración 1: Personas, Espacios y Permisos *(Completado — núcleo en memoria)*:**
+  - Inicio de sesión local individual con sesiones revocables y gestión de ciclo de vida de usuarios conservando la atribución histórica.
+  - Gestión completa de espacios `Personal`, `Hogar` y `Propiedad` con zonas horarias configurables, archivado lógico, aislamiento estricto entre espacios y revocación inmediata de permisos.
+  - Contrato de errores y validaciones consistente respaldado por una batería integral de pruebas automatizadas (sin requerir Docker ni servicios en la nube).
+  - Interfaz web interactiva para iniciar sesión, cambiar de espacio activo, administrar miembros/usuarios y previsualizar las vistas de Gastos y Análisis mediante prototipos de contrato.
+- **Próximas Iteraciones rumbo a `v1.0`:**
+  - **Iteración 2 — Registro Multi-Moneda y Bóveda de Comprobantes *(Siguiente)*:** Gestión auditada de gastos, advertencias no bloqueantes de duplicados y guardado inmutable de archivos `.csv` y `.pdf`.
+  - **Iteración 3 — Importación Asistida de Documentos:** Vistas previas determinísticas de `CSV` y extracción de borradores `PDF` sujeta a revisión humana.
+  - **Iteración 4 — Cotizaciones, Indicadores Determinísticos e IA Local:** Paridad de referencia en `USD`, métricas mensuales en servidor, persistencia y búsqueda vectorial en MongoDB, y consultas privadas con Ollama con citas.
 
 ---
 
