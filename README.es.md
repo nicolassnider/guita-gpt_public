@@ -2,21 +2,21 @@
 
 🇬🇧 *English version: [README.md](./README.md)*
 
-[![Release](https://img.shields.io/badge/Release-v0.1.0-245c43?style=for-the-badge)](#%EF%B8%8F-avance-actual-y-hoja-de-ruta)
+[![Estado](https://img.shields.io/badge/Hito_1-C%C3%B3digo_v1_Completo-245c43?style=for-the-badge)](#avance-actual-y-hoja-de-ruta)
 [![.NET](https://img.shields.io/badge/.NET-10_ASP.NET_Core-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
 [![Astro](https://img.shields.io/badge/Astro-7_Frontend-BC52EE?style=for-the-badge&logo=astro&logoColor=white)](https://astro.build/)
 [![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
-[![MongoDB](https://img.shields.io/badge/MongoDB-Vector_Search-47A248?style=for-the-badge&logo=mongodb&logoColor=white)](https://www.mongodb.com/)
-[![Ollama](https://img.shields.io/badge/Ollama-Local_AI-000000?style=for-the-badge)](https://ollama.com/)
-[![Docker](https://img.shields.io/badge/Docker-Containerized-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com/)
+[![MongoDB](https://img.shields.io/badge/MongoDB-Atlas_Vector_Search-47A248?style=for-the-badge&logo=mongodb&logoColor=white)](https://www.mongodb.com/)
+[![Ollama](https://img.shields.io/badge/Ollama-IA_Local-000000?style=for-the-badge)](https://ollama.com/)
+[![Docker](https://img.shields.io/badge/Docker-Listo_para_Contenedor-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com/)
 
-> **Una plataforma financiera con IA local y privacidad como prioridad**, pensada para personas, parejas y hogares transfronterizos que necesitan organizar gastos multi-moneda (`MXN`, `ARS`, `USD`), conservar comprobantes inmutables, obtener indicadores financieros 100% determinísticos y hacer preguntas en lenguaje natural usando **Ollama** local y **MongoDB Vector Search**—sin enviar nunca sus datos financieros a la nube.
+> **Una plataforma financiera con IA local y privacidad como prioridad**, pensada para personas, parejas y hogares transfronterizos que necesitan organizar gastos multi-moneda (`MXN`, `ARS`, `USD`), conservar comprobantes inmutables `.csv`/`.pdf`, obtener indicadores financieros 100% determinísticos y hacer preguntas en lenguaje natural usando **Ollama** local y **MongoDB Vector Search**—sin enviar nunca sus datos financieros a servicios de IA en la nube.
 >
-> ℹ️ *Este repositorio público sirve como presentación de alto nivel del producto y caso de estudio de portafolio. El código fuente completo, las especificaciones internas y los flujos privados se mantienen en un repositorio privado.*
+> ℹ️ *Este repositorio público sirve como presentación de alto nivel del producto y caso de estudio de ingeniería. El código fuente completo, las especificaciones internas y los flujos privados se mantienen en un repositorio privado.*
 
 ---
 
-## 🎯 El Desafío
+## El Desafío
 
 Administrar finanzas personales y familiares entre distintos países deja en evidencia las limitaciones de las apps tradicionales de presupuesto y de los asistentes de IA en la nube:
 
@@ -26,60 +26,62 @@ Administrar finanzas personales y familiares entre distintos países deja en evi
 
 ---
 
-## 💡 La Solución
+## La Solución
 
 **GuitaGPT** separa los cálculos financieros exactos del razonamiento asistido por IA local, dentro de espacios de trabajo aislados y protegidos por permisos:
 
 ```mermaid
 flowchart LR
-    A["Carga Manual, Vistas Previas CSV\ny Comprobantes PDF (Bóveda Inmutable)"] --> B["Espacios de Trabajo Aislados\nPersonal · Hogar · Propiedad"]
-    B --> C["Plataforma .NET 10\nTotales Exactos y Paridad USD"]
-    C --> D[("MongoDB + Vector Search\nContexto por Espacio y Auditoría")]
+    A["Carga Manual, Vistas Previas CSV\ny Borradores PDF (Revisión Humana)"] --> B["Espacios de Trabajo Aislados\nPersonal · Hogar · Propiedad"]
+    B --> C[".NET 10 Clean Architecture\nKPIs Exactos, Paridad USD y Salud"]
+    C --> D[("MongoDB + $vectorSearch\nContexto por Espacio y Auditoría")]
+    C --> V["Bóveda Local Inmutable\n.csv / .pdf + SHA-256"]
     D --> E["IA Local con Ollama\nConsultas de Solo Lectura con Citas"]
-    C --> F["App Web Astro 7 + React 19\nEspacios, Gastos e Indicadores"]
+    C --> F["App Web Astro 7 + React 19\nTema Oscuro · Escritorio y Móvil"]
     E --> F
 ```
 
 ---
 
-## ✨ Capacidades y Aspectos Destacados
+## Capacidades y Aspectos Destacados
 
-- **Aislamiento Estricto por Espacio (`Personal`, `Hogar`, `Propiedad`):** Mantén tus gastos personales completamente privados mientras compartes el presupuesto del hogar o administras propiedades en otro país—cada espacio con su propia zona horaria (por ejemplo, Ciudad de México o Buenos Aires), archivado lógico y roles `Owner` / `Member` con revocación inmediata de acceso.
-- **Integridad Multi-Moneda (`MXN`, `ARS`, `USD`):** Cada gasto conserva su moneda original, su importe decimal exacto y su fecha calendario real sin corrimientos por zona horaria. La paridad de referencia en `USD` funciona mediante un proveedor desacoplado (con referencia `ARS` configurable por defecto como MEP y respaldo manual) que nunca envía datos personales y siempre transparenta tasa, fuente y fecha.
-- **Cálculos 100% Determinísticos, IA Local de Solo Lectura:** Todos los totales, comparativas mensuales, desgloses por categoría, cobertura de comprobantes y conversiones los calcula el servidor—nunca la IA. **Ollama** local solo recibe métricas verificadas y registros del espacio activo para explicar tendencias y responder preguntas citando las fuentes exactas.
-- **Comprobantes e Importaciones con Supervisión Humana:** Admite carga manual, vistas previas de importación `CSV` y archivo inmutable de comprobantes `PDF` por espacio con verificación de integridad. Ningún borrador sugerido por IA se confirma sin aprobación humana explícita, y el borrado lógico conserva intactos los archivos originales hasta una purga explícita de administración.
-- **Auditoría Privada y Transparencia Operativa:** El contenido de las consultas de IA es estrictamente privado para su autor—incluso las cuentas de administración solo ven metadatos de auditoría (usuario, espacio, fecha, modelo y estado). El estado desglosado del sistema muestra la disponibilidad real de cada componente sin simular resultados, manteniendo operativas las funciones independientes incluso si Ollama o las cotizaciones no están disponibles.
-
----
-
-## 🛠️ Tecnología en Resumen
-
-- **Backend:** .NET 10 (ASP.NET Core), C#, Arquitectura Limpia, contratos HTTP y validaciones estandarizadas
-- **Frontend:** Astro 7, React 19, TypeScript, pnpm
-- **Datos y Evidencia:** MongoDB (Documentos + Búsqueda Vectorial), bóveda local de comprobantes inmutables
-- **IA Local:** Ollama (consultas en lenguaje natural 100% locales y privadas)
-- **Disciplina de Entrega:** Pruebas automatizadas desacopladas, prototipado interactivo de contratos y flujo GitFlow
+- **Aislamiento Estricto por Espacio (`Personal`, `Hogar`, `Propiedad`):** Mantén tus gastos personales completamente privados mientras compartes el presupuesto del hogar o administras propiedades en otro país—cada espacio con su propia zona horaria IANA validada (por ejemplo, `America/Mexico_City`, `America/Argentina/Buenos_Aires`), archivado lógico y roles `Owner` / `Member` con revocación inmediata de acceso.
+- **Integridad Multi-Moneda (`MXN`, `ARS`, `USD`):** Cada gasto conserva su moneda original, su importe decimal exacto y su fecha calendario real (`DateOnly`) sin corrimientos UTC. La paridad de referencia en `USD` funciona mediante un proveedor HTTP desacoplado (con referencias configurables como `ARS` MEP y `MXN` Spot, más respaldo manual persistido) que nunca envía datos personales y siempre transparenta tasa, referencia, fuente y fecha UTC.
+- **Comprobantes e Importaciones con Supervisión Humana:** Admite carga manual, inspección y mapeo de columnas `CSV` (RFC-4180) y extracción determinística de borradores `PDF`, manteniendo siempre cada candidato en estado `PendingReview` hasta su edición y confirmación humana atómica. Los archivos `.csv`/`.pdf` originales se archivan de forma inmutable por espacio con hash SHA-256, borrado lógico seguro y purga física coordinada exclusiva de administración.
+- **Cálculos 100% Determinísticos, IA Local de Solo Lectura:** Totales mensuales por moneda original, comparativas contra el mes anterior, desglose por categoría, gastos destacados, cobertura de comprobantes, resumen por persona (conservando la atribución histórica de usuarios desactivados) y paridad `USD` los calcula el servidor—nunca la IA. **Ollama** local solo explica métricas verificadas y registros pre-filtrados por espacio (`$vectorSearch` con degradación léxica segura), citando las fuentes exactas y aclarando su carácter de solo lectura.
+- **Auditoría Privada y Transparencia Operativa:** El contenido de las consultas de IA es estrictamente privado para su autor—incluso las cuentas de administración solo ven metadatos de auditoría (`userId`, `spaceId`, `model`, `status`, `errorCode`, `createdAtUtc`). El estado de salud desglosado reporta la disponibilidad real de `api`, `mongodb`, `vectorSearch`, `ollama` y `exchangeRates` sin simular resultados.
+- **Experiencia UX Oscura, Responsiva y Accesible:** Interfaz oscura con acentos lima flúor para acciones principales y cian puntual para indicadores de IA/datos, tarjetas apiladas en móvil para tablas de gastos, validación inline junto a cada campo, navegación por teclado con *skip-link*, soporte de movimiento reducido y colección completa de Mock Server de Postman para prototipado UX offline.
 
 ---
 
-## 🗺️ Avance Actual y Hoja de Ruta
+## Arquitectura y Disciplina de Ingeniería
+
+- **Backend:** .NET 10 (ASP.NET Core Minimal APIs), C#, Clean Architecture (`Domain`, `Application`, `Infrastructure`, `Api`, `Tests`), CQRS ligero (`*Queries` / `*Commands`), mapeos explícitos y configuración tipada `*Settings` validada al inicio (`IOptions<T>` + `ValidateOnStart()`).
+- **Frontend:** Astro 7, React 19, TypeScript, pnpm, componentes y hooks modulares por funcionalidad, configuración tipada centralizada y *error boundaries* en React.
+- **Datos y Evidencia:** Driver oficial `MongoDB.Driver` con documentos y mapeos BSON explícitos, índices operativos al arranque, `$vectorSearch` de MongoDB Atlas Local pre-filtrado por `spaceId`, modo desacoplado en memoria para desarrollo/pruebas sin Docker, bóveda local inmutable con SHA-256 y guía operativa de respaldo/restauración conjunta con verificación SHA-256.
+- **IA Local:** Integración exclusiva con Ollama local (`BaseUrl`, modelos de chat/embeddings y timeouts aislados en `OllamaSettings`), sin enviar jamás datos financieros a nubes externas.
+- **Calidad y Entrega:** Compilación sin advertencias (`TreatWarningsAsErrors`, analizadores .NET, `dotnet format --verify-no-changes`), ESLint (`--max-warnings=0`), detección de código muerto con `knip`, compilación estática de Astro, **121 pruebas automatizadas desacopladas aprobadas** más pruebas en vivo separadas (`RequiresMongoDb`, `RequiresOllama`) y flujo **GitFlow**.
+
+---
+
+## Avance Actual y Hoja de Ruta
 
 GuitaGPT avanza en entregas incrementales y verificables bajo **GitFlow**:
 
-- **Hito 0 — Alcance de Producto y Base Técnica *(Completado)*:** Reglas de negocio transfronterizas aprobadas, límites de privacidad multi-espacio, controles automáticos de calidad y base inicial web + API.
-- **Release `v0.1.0` — Iteración 1: Personas, Espacios y Permisos *(Completado — núcleo en memoria)*:**
-  - Inicio de sesión local individual con sesiones revocables y gestión de ciclo de vida de usuarios conservando la atribución histórica.
-  - Gestión completa de espacios `Personal`, `Hogar` y `Propiedad` con zonas horarias configurables, archivado lógico, aislamiento estricto entre espacios y revocación inmediata de permisos.
-  - Contrato de errores y validaciones consistente respaldado por una batería integral de pruebas automatizadas (sin requerir Docker ni servicios en la nube).
-  - Interfaz web interactiva para iniciar sesión, cambiar de espacio activo, administrar miembros/usuarios y previsualizar las vistas de Gastos y Análisis mediante prototipos de contrato.
-- **Próximas Iteraciones rumbo a `v1.0`:**
-  - **Iteración 2 — Registro Multi-Moneda y Bóveda de Comprobantes *(Siguiente)*:** Gestión auditada de gastos, advertencias no bloqueantes de duplicados y guardado inmutable de archivos `.csv` y `.pdf`.
-  - **Iteración 3 — Importación Asistida de Documentos:** Vistas previas determinísticas de `CSV` y extracción de borradores `PDF` sujeta a revisión humana.
-  - **Iteración 4 — Cotizaciones, Indicadores Determinísticos e IA Local:** Paridad de referencia en `USD`, métricas mensuales en servidor, persistencia y búsqueda vectorial en MongoDB, y consultas privadas con Ollama con citas.
+- **Hito 0 — Alcance de Producto y Base Técnica *(Completado)*:** Reglas de negocio transfronterizas aprobadas, límites de privacidad multi-espacio, estándares de código, controles automáticos de calidad y base inicial web + API.
+- **Hito 1 — Primera Versión Funcional (`v1`) *(Código y Pruebas Desacopladas Completos — Pendiente Validación en Entorno Equipado)*:**
+  - **Iteración 1 — Personas, Espacios y Permisos *(Completada)*:** Autenticación local PBKDF2-SHA256 con sesiones HTTP-only revocables, administración de usuarios conservando atribución histórica, espacios `Personal`/`Hogar`/`Propiedad` con zonas horarias IANA, archivado y revocación inmediata de membresía.
+  - **Iteración 2 — Registro Multi-Moneda y Bóveda de Comprobantes *(Completada)*:** CRUD auditado y borrado lógico de gastos `MXN`/`ARS`/`USD`, advertencias no bloqueantes de duplicados, archivo inmutable `.csv`/`.pdf` con SHA-256 y purga física manual exclusiva de `Admin`.
+  - **Iteración 3 — Importación Asistida de Documentos *(Completada)*:** Inspección de encabezados `CSV`, mapeo explícito y vista previa determinística, extracción de borradores `PDF` en `PendingReview` y confirmación humana atómica conservando trazabilidad obligatoria al comprobante original.
+  - **Iteración 4 y Persistencia MongoDB v1 *(Completada en código y pruebas desacopladas)*:** Persistencia MongoDB v1 (`MongoDB.Driver` + mapeos BSON explícitos + índices + `$vectorSearch` con degradación léxica), cotizaciones HTTP configurables + respaldo manual, KPIs mensuales determinísticos, consultas con Ollama local y citas, historial privado por autor, auditoría `Admin` solo metadatos, `/api/v1/health/detailed` y runbook de respaldo/restauración conjunta.
+  - **Refinamiento UX/UI y Prototipado de Contratos *(Completado)*:** UI oscura responsiva, tarjetas móviles para tablas, validación inline, endurecimiento de accesibilidad y suite de Mock Server de Postman (53 solicitudes / 180 ejemplos) cubriendo estados vacíos, degradados, `Member` y `Admin`.
+  - **Verificación Final Pendiente Antes de Etiquetar `v1.0.0`:** Ejecutar las pruebas en vivo `RequiresMongoDb` (MongoDB Atlas Local + `$vectorSearch`) y `RequiresOllama` en un entorno equipado, verificar cotizaciones externas reales y realizar una restauración de prueba conjunta (MongoDB + evidencias) con validación SHA-256.
+- **Hito 2 — Endurecimiento y Evolución *(Planificado — Post-v1)*:**
+  - Recibos de sueldo (`PendingReview` con confirmación humana), ingresos, transferencias entre cuentas, gastos recurrentes, reembolsos, histórico multi-tasa `ARS`, conciliación completa de cuentas financieras y respaldos automatizados programados.
 
 ---
 
-## 👤 Autor y Enlaces
+## Autor y Enlaces
 
 - **Autor:** Nicolás Snider — *.NET Developer & Software Engineer*
 - **Portafolio:** [nicolassnider.github.io](https://nicolassnider.github.io)
